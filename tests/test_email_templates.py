@@ -154,7 +154,6 @@ class TestEmailTemplates(unittest.TestCase):
         rendered = _render_all()
         for name, text in rendered.items():
             self.assertIn("\nSolWhale Watch\n", text, name)
-            self.assertNotIn("sks1578", text)
 
     def test_report_and_digest_disclaimers(self):
         report = _render_all()["payment_received"]

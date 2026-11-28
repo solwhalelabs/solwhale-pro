@@ -19,4 +19,4 @@ Python 3.9+, standard library only.
     python3 -m solwhale_pro alerts --watch-once --deliver
     python3 -m unittest discover -s tests
 
-See `docs/` for pricing and data licences, and `LICENSE` (MIT, Copyright (c) 2026 sks1578).
+See `docs/` for pricing and data licences, and `LICENSE` (MIT, Copyright (c) 2026 SolWhale Labs).
