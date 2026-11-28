@@ -23,4 +23,4 @@ Set `SOLANA_RPC_URL` to an explicit https Solana RPC endpoint first. There is no
     python3 -m solwhale_pro alerts --watch-once --deliver
     python3 -m unittest discover -s tests
 
-See `docs/` for pricing and data licences, and `LICENSE` (MIT, Copyright (c) 2026 SolWhale Labs).
+See `docs/` for pricing, data licences, and the planned Webacy integration (`docs/WEBACY-INTEGRATION.md`). `LICENSE` is MIT, Copyright (c) 2026 SolWhale Labs.
