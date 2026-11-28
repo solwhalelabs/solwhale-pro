@@ -1,10 +1,14 @@
-"""Minimal Solana JSON-RPC client (stdlib). Reads SOLANA_RPC_URL from the environment.
+"""Minimal Solana JSON-RPC client (stdlib).
 
+There is no built-in default endpoint: pass an explicit URL or set SOLANA_RPC_URL. The URL must be
+https (plain http is accepted only for loopback hosts, for tests or a local validator).
 The URL may embed an API key, so it is never printed, logged, or included in exceptions or reports.
 """
-import json, os, threading, time, urllib.error, urllib.request
+import json, os, threading, time, urllib.error, urllib.parse, urllib.request
 
-PUBLIC_RPC = "https://api.mainnet-beta.solana.com"
+# Host of the free shared public endpoint. Used only to keep our request rate low when the operator points at it.
+PUBLIC_RPC_HOST = "api.mainnet-beta.solana.com"
+_LOOPBACK_HOSTS = ("localhost", "127.0.0.1", "::1")
 SYSTEM_PROGRAM = "11111111111111111111111111111111"
 TOKEN_PROGRAM = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
 TOKEN_2022_PROGRAM = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
@@ -13,6 +17,23 @@ B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
 
 class RpcError(Exception):
     """Sanitised RPC failure: never contains the endpoint URL."""
+
+
+def validate_rpc_url(url):
+    """Return the stripped RPC URL, or raise RpcError (the message never includes the URL)."""
+    text = "" if url is None else str(url).strip()
+    if not text:
+        raise RpcError("RPC URL is missing or empty; pass an https URL or set SOLANA_RPC_URL")
+    try:
+        parsed = urllib.parse.urlparse(text)
+        scheme, host = (parsed.scheme or "").lower(), (parsed.hostname or "").lower()
+    except ValueError:
+        raise RpcError("RPC URL is not a valid URL") from None
+    if not host:
+        raise RpcError("RPC URL must include a host and use https")
+    if scheme == "https" or (scheme == "http" and host in _LOOPBACK_HOSTS):
+        return text
+    raise RpcError("RPC URL must use https (http is allowed only for loopback hosts)")
 
 
 def b58decode(s):
@@ -45,8 +66,8 @@ def is_pubkey(s):
 
 class Rpc:
     def __init__(self, url=None, max_rps=8.0, retries=4, timeout=45):
-        self._url = url or os.environ.get("SOLANA_RPC_URL") or PUBLIC_RPC
-        self.keyed = self._url != PUBLIC_RPC
+        self._url = validate_rpc_url(url if url is not None else os.environ.get("SOLANA_RPC_URL"))
+        self.keyed = (urllib.parse.urlparse(self._url).hostname or "").lower() != PUBLIC_RPC_HOST
         self.max_rps = max_rps if self.keyed else min(max_rps, 2.0)
         self.retries, self.timeout = retries, timeout
         self._lock, self._last = threading.Lock(), 0.0

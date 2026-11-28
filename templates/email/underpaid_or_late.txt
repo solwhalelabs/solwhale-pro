@@ -29,5 +29,5 @@ We aim to reply to messages about this order within 24 hours.
 
 This message is an order and payment note only. It is not financial, investment, legal or tax advice.
 
-SolWhale Watch
+SolWhale Labs
 {contact_email}

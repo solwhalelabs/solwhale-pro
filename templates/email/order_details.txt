@@ -37,5 +37,5 @@ This message is an order and payment note only. It is not financial, investment,
 
 If you have a question, reply to this email.
 
-SolWhale Watch
+SolWhale Labs
 {contact_email}

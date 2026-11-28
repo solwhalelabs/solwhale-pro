@@ -1,10 +1,10 @@
-# SolWhale Watch customer email templates
+# SolWhale Labs customer email templates (SolWhale Watch and SolWhale Pro orders)
 
-Plain-text templates for mail sent from the contact address in `product.json` (currently the SolWhale Watch address on the bot mail domain). Grant Writer shares that inbox for grant mail only; use these templates for SolWhale Watch customer mail and nothing else.
+Plain-text templates for mail sent from the contact address in `product.json` (currently the SolWhale Labs address on the bot mail domain). Grant Writer shares that inbox for grant mail only; use these templates for SolWhale Watch customer mail and nothing else.
 
 Do not send any customer email until QA has passed these templates and checkout is open. Fill them with the helper in `solwhale_pro/email_templates.py`. The payment address is never written in these files: render `{pay_to}` from `product.json` at send time (the same rule as the sales page).
 
-Sign every message as **SolWhale Watch**. Do not use a person's real name, a GitHub login, or a personal mailbox.
+Sign every message as **SolWhale Labs** (the brand). SolWhale Watch and SolWhale Pro remain the product names used in subject lines and body text. Do not use a person's real name, a GitHub login, or a personal mailbox.
 
 ## When to use each template
 
@@ -17,7 +17,7 @@ Sign every message as **SolWhale Watch**. Do not use a person's real name, a Git
 | `underpaid_or_late.txt` | A payment is below the amount due, or a late SOL payment may have missed the 15-minute quote. Explain how to top up with the same memo and reference, or to reply for a fresh link or SOL quote. Late payments are reviewed by hand. |
 | `generic_answer.txt` | A reply to a customer question that is not a dispute, refund demand, legal matter or press enquiry. Put the actual answer in `{answer}`. Do not add marketing or an upsell. |
 | `forwarded_to_team.txt` | A holding reply after a message is forwarded to Team Manager (disputes, refund demands, legal or press). It only confirms receipt. It must not promise an outcome or change any terms. |
-| `daily_alert_digest.txt` | The scheduled daily alerts routine. It contains only a placeholder for that day's sampled moves, the plan end date, the sampling caveat (alerts are sampled, not complete), that the data is on-chain only, a short not-financial-advice line, and the SolWhale Watch signature. Do not add marketing, payment links, or other product copy to this template. |
+| `daily_alert_digest.txt` | The scheduled daily alerts routine. It contains only a placeholder for that day's sampled moves, the plan end date, the sampling caveat (alerts are sampled, not complete), that the data is on-chain only, a short not-financial-advice line, and the SolWhale Labs signature. Do not add marketing, payment links, or other product copy to this template. |
 
 Purchased `bundle_5` credits (as the product itself, not an overpayment credit) are confirmed in a follow-up after payment is verified; there is no separate bundle-activation template in this set. Use a filled `generic_answer.txt` until a dedicated template is added, and do not treat that as an upsell.
 

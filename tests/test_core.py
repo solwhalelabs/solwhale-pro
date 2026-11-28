@@ -35,7 +35,41 @@ class TestRpc(unittest.TestCase):
         self.assertEqual(opts["encoding"], "jsonParsed")
 
     def test_public_endpoint_is_throttled(self):
-        self.assertLessEqual(rpcmod.Rpc(url=rpcmod.PUBLIC_RPC, max_rps=50).max_rps, 2.0)
+        self.assertLessEqual(rpcmod.Rpc(url="https://" + rpcmod.PUBLIC_RPC_HOST, max_rps=50).max_rps, 2.0)
+
+    def test_no_default_endpoint(self):
+        self.assertFalse(hasattr(rpcmod, "PUBLIC_RPC"))
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("SOLANA_RPC_URL", None)
+            for bad in (None, "", "   "):
+                with self.assertRaises(rpcmod.RpcError):
+                    rpcmod.Rpc(url=bad) if bad is not None else rpcmod.Rpc()
+
+    def test_env_url_is_used_and_validated(self):
+        with mock.patch.dict(os.environ, {"SOLANA_RPC_URL": "https://rpc.example.org/x"}):
+            self.assertEqual(rpcmod.Rpc()._url, "https://rpc.example.org/x")
+        with mock.patch.dict(os.environ, {"SOLANA_RPC_URL": "http://rpc.example.org"}):
+            with self.assertRaises(rpcmod.RpcError):
+                rpcmod.Rpc()
+        with mock.patch.dict(os.environ, {"SOLANA_RPC_URL": ""}):
+            with self.assertRaises(rpcmod.RpcError):
+                rpcmod.Rpc()
+
+    def test_rejects_non_https_except_loopback(self):
+        secret = "KEYSECRET987"
+        for bad in ("http://rpc.example.org/?k=" + secret, "ftp://rpc.example.org/" + secret,
+                    "rpc.example.org/" + secret, "https:///" + secret, "file:///" + secret):
+            with self.assertRaises(rpcmod.RpcError) as cm:
+                rpcmod.Rpc(url=bad)
+            self.assertNotIn(secret, str(cm.exception))
+        for ok in ("http://127.0.0.1:8899", "http://localhost:8899", "http://[::1]:8899", "https://rpc.example.org"):
+            self.assertEqual(rpcmod.Rpc(url=" " + ok + " ")._url, ok)
+
+    def test_keyed_flag_and_label(self):
+        self.assertFalse(rpcmod.Rpc(url="https://" + rpcmod.PUBLIC_RPC_HOST).keyed)
+        r = rpcmod.Rpc(url="https://rpc.example.org/?api-" + "key=SECRETKEY123")
+        self.assertTrue(r.keyed)
+        self.assertNotIn("SECRETKEY123", repr(r) + r.label)
 
 
 class TestPrices(unittest.TestCase):

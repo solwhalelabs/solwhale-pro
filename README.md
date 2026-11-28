@@ -1,5 +1,7 @@
 # SolWhale Pro
 
+A SolWhale Labs product. On-chain data. Delivered by email.
+
 Paid reports and sampled alerts built on the SolWhale Watch scanner. Checkout is not open.
 
 1. **Wallet intelligence report** (HTML + Markdown) for one Solana address.
@@ -13,6 +15,8 @@ Refund policy (exact): No cash refunds. Overpayments are credited as extra repor
 ## Run
 
 Python 3.9+, standard library only.
+
+Set `SOLANA_RPC_URL` to an explicit https Solana RPC endpoint first. There is no built-in default; empty or non-https values are refused (plain http only for loopback). The URL is never logged.
 
     python3 -m solwhale_pro wallet <ADDR> --out reports
     python3 -m solwhale_pro token <MINT> --out reports

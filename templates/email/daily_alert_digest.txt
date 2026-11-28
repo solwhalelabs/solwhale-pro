@@ -13,5 +13,5 @@ These alerts are sampled, not complete. They use on-chain data only.
 
 This message is not financial advice.
 
-SolWhale Watch
+SolWhale Labs
 {contact_email}

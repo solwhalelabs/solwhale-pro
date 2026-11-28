@@ -150,10 +150,10 @@ class TestEmailTemplates(unittest.TestCase):
         forwarded = et.load_template("forwarded_to_team")
         self.assertNotIn("refund", forwarded.lower())
 
-    def test_every_template_signs_as_solwhale_watch(self):
+    def test_every_template_signs_as_solwhale_labs(self):
         rendered = _render_all()
         for name, text in rendered.items():
-            self.assertIn("\nSolWhale Watch\n", text, name)
+            self.assertIn("\nSolWhale Labs\n", text, name)
 
     def test_report_and_digest_disclaimers(self):
         report = _render_all()["payment_received"]
@@ -222,7 +222,7 @@ class TestEmailTemplates(unittest.TestCase):
             rc = et.main(["daily_alert_digest"])
         self.assertEqual(rc, 0)
         out = buf.getvalue()
-        self.assertIn("SolWhale Watch", out)
+        self.assertIn("SolWhale Labs", out)
         self.assertIn("sampled, not complete", out)
 
 
