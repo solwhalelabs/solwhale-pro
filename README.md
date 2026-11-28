@@ -8,7 +8,7 @@ Paid reports and sampled alerts built on the SolWhale Watch scanner. Orders by e
 2. **Token due-diligence report** (risk flags, not a verdict) for one mint. Price and liquidity come from on-chain pool reserves.
 3. **Sampled whale alerts** delivered as a daily email digest, sent by the team. Alerts are email only. Private RSS and signed webhooks are not offered. There is no alerts web page.
 
-Prices, the receiving address, the contact email and the refund text live in `product.json`. The live sales page must render `pay_to` from that file. Reports and digests are emailed by the team; no automatic sending is promised. The public promise is a reply within 24 hours.
+Prices, the receiving address, the contact email and the refund text live in `product.json`. The live sales page must render `pay_to` from that file. Reports and digests are emailed by the team; no automatic sending is promised. The promise is a reply within 24 hours.
 
 Refund policy (exact): No cash refunds. Overpayments are credited as extra reports or alert time. A verified order not delivered within 24h is delivered or credited. Late payments are reviewed by hand. Refund requests are reviewed, with no promise of a refund.
 

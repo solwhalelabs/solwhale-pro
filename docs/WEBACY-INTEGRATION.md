@@ -21,7 +21,7 @@ Checked against this repository's `main` on 28 November 2026 (commit `0ae3552`).
 ### What exists today
 
 - Wallet and token reports are built from Solana RPC and on-chain Raydium AMM v4 pool reserves. Sold output is on-chain only. See `docs/DATA_LICENCES.md`.
-- Reports and alert digests are emailed by the team. No automatic sending is promised. The public promise is a reply within 24 hours. See `docs/PRICING.md` and the README.
+- Reports and alert digests are emailed by the team. No automatic sending is promised. The promise is a reply within 24 hours. See `docs/PRICING.md` and the README.
 - There is **no** Webacy client in this tree (`solwhale_pro/` has no Webacy module; nothing imports a Webacy SDK or host).
 - No report, sample, or public page includes Webacy data.
 - No Webacy API key is present in the repository. This plan does not create one.

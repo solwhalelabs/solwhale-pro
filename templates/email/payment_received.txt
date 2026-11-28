@@ -13,7 +13,7 @@ Target: {target}
 Data sources: on-chain data only. Solana RPC (accounts, balances, parsed transactions); SOL/USD derived on-chain from Raydium SOL/USDC pool reserves (spot, approximate); USDC, USDT and PYUSD valued at an assumed 1.00 USD peg. Other tokens are unpriced.
 
 Limitations:
-- This report is informational analysis of public blockchain data. It is not financial, investment, legal or tax advice, and it is not a prediction, rating or recommendation.
+- This report is informational analysis of on-chain data. It is not financial, investment, legal or tax advice, and it is not a prediction, rating or recommendation.
 - "No flags" is not a clearance to buy or hold; a flagged token may still be legitimate.
 - Wallet realized PnL, when shown, covers only swaps of one token against USDC, USDT or PYUSD in the analysed window. Unrealized PnL and full-history PnL are not computed.
 - Token reports do not check LP burn or lock, honeypot or sell simulation, metadata mutability, insider or bundled wallets, wash trading, off-chain team or socials, or holders beyond the top 20 accounts.

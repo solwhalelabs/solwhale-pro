@@ -4,7 +4,7 @@ import html
 
 from .labels import addr_name, short, token_name
 
-DISCLAIMER = ("Informational analysis of public blockchain data. Not financial, investment, legal or tax advice. "
+DISCLAIMER = ("Informational analysis of on-chain data. Not financial, investment, legal or tax advice. "
               "No profit is promised or implied, and nothing here says any token or wallet is safe. Data may be "
               "incomplete or wrong; verify independently before acting.")
 
@@ -178,7 +178,7 @@ def token_doc(r):
          ("p", f"Mint: {r['mint']}  |  Generated: {r['generated']}  |  Data: {src}")]
     if r.get("operator_only"):
         d.append(("note", "OPERATOR-ONLY: contains data from a source without commercial rights. Do NOT sell or publish."))
-    d += [("note", "This is a list of risk flags from public data, NOT a safety rating. A token with no flags can still be a scam; "
+    d += [("note", "This is a list of risk flags from on-chain data, NOT a safety rating. A token with no flags can still be a scam; "
                    "a token with flags may still be legitimate. Section 7 lists what was not checked. " + DISCLAIMER),
           ("h2", "1. Risk flags")]
     d.append(("flags", r["flags"]))

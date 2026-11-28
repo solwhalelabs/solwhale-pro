@@ -78,7 +78,7 @@ class Rpc:
 
     @property
     def label(self):
-        return "configured RPC (SOLANA_RPC_URL)" if self.keyed else "public Solana RPC"
+        return "configured RPC (SOLANA_RPC_URL)" if self.keyed else "free Solana RPC"
 
     def _throttle(self):
         with self._lock:

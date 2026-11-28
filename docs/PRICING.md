@@ -15,4 +15,4 @@ Refunds (use this wording exactly): **No cash refunds. Overpayments are credited
 
 Support handles order operations and issues credits. Refund requests and disputes go to the team. Do not promise a cash refund, and do not automatically send funds from the Sales account.
 
-Reports and alert digests are emailed by the team, by hand. No automatic sending is promised. The public promise is a reply within 24 hours, not instant email.
+Reports and alert digests are emailed by the team, by hand. No automatic sending is promised. The promise is a reply within 24 hours, not instant email.

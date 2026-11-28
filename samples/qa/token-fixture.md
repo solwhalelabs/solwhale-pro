@@ -4,7 +4,7 @@
 
 Mint: JEKNVnkbo3jma5nREBBJCDoXFVeKkD56V3xKrvRmWxFG  |  Generated: 2026-11-28 12:00 UTC (FIXTURE)  |  Data: fixture RPC (no network) (synthetic fixture, no network)
 
-> This is a list of risk flags from public data, NOT a safety rating. A token with no flags can still be a scam; a token with flags may still be legitimate. Section 7 lists what was not checked. Informational analysis of public blockchain data. Not financial, investment, legal or tax advice. No profit is promised or implied, and nothing here says any token or wallet is safe. Data may be incomplete or wrong; verify independently before acting.
+> This is a list of risk flags from on-chain data, NOT a safety rating. A token with no flags can still be a scam; a token with flags may still be legitimate. Section 7 lists what was not checked. Informational analysis of on-chain data. Not financial, investment, legal or tax advice. No profit is promised or implied, and nothing here says any token or wallet is safe. Data may be incomplete or wrong; verify independently before acting.
 
 ## 1. Risk flags
 
@@ -63,7 +63,7 @@ Transfers of >= 0.1% of supply among the last 8 transactions on the token accoun
 - Token metadata mutability and update authority (Metaplex).
 - Insider / bundled / sniper wallet clustering and wash trading.
 - Off-chain factors: team identity, website, socials, audits, and contract source/upgradeability of related programs.
-- Holders beyond the 20 largest token accounts (RPC limit); holder count is not available from public RPC.
+- Holders beyond the 20 largest token accounts (RPC limit); holder count is not available from the free Solana RPC.
 - Historical price, volume manipulation, and liquidity changes over time.
 - 24-hour volume, buys/sells and price change: not computed (would need a full trade scan).
 - Pools on AMMs other than Raydium AMM v4, and pools not quoted in SOL or a USD stablecoin.
@@ -73,4 +73,4 @@ Transfers of >= 0.1% of supply among the last 8 transactions on the token accoun
 - Solana RPC: mint account, largest token accounts, transactions (fixture).
 - On-chain pool reserves: synthetic Raydium AMM v4 pool versus USDC (fixture, no network).
 
-> Informational analysis of public blockchain data. Not financial, investment, legal or tax advice. No profit is promised or implied, and nothing here says any token or wallet is safe. Data may be incomplete or wrong; verify independently before acting.
+> Informational analysis of on-chain data. Not financial, investment, legal or tax advice. No profit is promised or implied, and nothing here says any token or wallet is safe. Data may be incomplete or wrong; verify independently before acting.

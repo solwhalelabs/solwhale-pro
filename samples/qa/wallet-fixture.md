@@ -4,7 +4,7 @@
 
 Address: FHi3eoyhRtJLDMJwtzfHAr4cFWVyuaVZjvaBLH63kaSy  |  Generated: 2026-11-28 12:00 UTC (FIXTURE)  |  Data: fixture RPC (no network)
 
-> Informational analysis of public blockchain data. Not financial, investment, legal or tax advice. No profit is promised or implied, and nothing here says any token or wallet is safe. Data may be incomplete or wrong; verify independently before acting.
+> Informational analysis of on-chain data. Not financial, investment, legal or tax advice. No profit is promised or implied, and nothing here says any token or wallet is safe. Data may be incomplete or wrong; verify independently before acting.
 
 ## 1. Overview
 
@@ -64,4 +64,4 @@ Unrealized PnL and full-history PnL are not computed (they need historical price
 - Heuristics: counterparty = largest opposite-sign balance change, which can be a pool vault or fee account.
 - Not checked: wallet ownership/identity, off-chain activity, other chains, NFTs, staking/DeFi positions, closed token accounts.
 
-> Informational analysis of public blockchain data. Not financial, investment, legal or tax advice. No profit is promised or implied, and nothing here says any token or wallet is safe. Data may be incomplete or wrong; verify independently before acting.
+> Informational analysis of on-chain data. Not financial, investment, legal or tax advice. No profit is promised or implied, and nothing here says any token or wallet is safe. Data may be incomplete or wrong; verify independently before acting.
