@@ -1,0 +1,15 @@
+From: {contact_email}
+Subject: Re: Your SolWhale Watch message{order_ref}
+
+Hello,
+
+Thank you for writing.
+
+{answer}
+
+If you have a further question, reply to this email. We aim to reply within 24 hours.
+
+This message is not financial advice, and it is not a recommendation to buy, sell or hold any asset.
+
+SolWhale Watch
+{contact_email}

@@ -1,0 +1,28 @@
+From: {contact_email}
+Subject: SolWhale Watch order {order_id} — your report
+
+Hello,
+
+We have received payment for SolWhale Watch order {order_id} and your report is ready.
+
+Product: {product_title}
+Target: {target}
+
+{delivery_note}
+
+Data sources: on-chain data only. Solana RPC (accounts, balances, parsed transactions); SOL/USD derived on-chain from Raydium SOL/USDC pool reserves (spot, approximate); USDC, USDT and PYUSD valued at an assumed 1.00 USD peg. Other tokens are unpriced.
+
+Limitations:
+- This report is informational analysis of public blockchain data. It is not financial, investment, legal or tax advice, and it is not a prediction, rating or recommendation.
+- "No flags" is not a clearance to buy or hold; a flagged token may still be legitimate.
+- Wallet realized PnL, when shown, covers only swaps of one token against USDC, USDT or PYUSD in the analysed window. Unrealized PnL and full-history PnL are not computed.
+- Token reports do not check LP burn or lock, honeypot or sell simulation, metadata mutability, insider or bundled wallets, wash trading, off-chain team or socials, or holders beyond the top 20 accounts.
+- Labels are minimal; an address in a report is not evidence of identity or a relationship.
+- Data may be incomplete or wrong. Verify independently before acting.
+
+If you have a question about this order or the files, reply to this email. We aim to reply within 24 hours.
+
+No cash refunds. Overpayments are credited as extra reports or alert time. A verified order not delivered within 24h is delivered or credited. Late payments are reviewed by hand. Refund requests are reviewed, with no promise of a refund.
+
+SolWhale Watch
+{contact_email}

@@ -1,0 +1,11 @@
+From: {contact_email}
+Subject: We have received your message{order_ref}
+
+Hello,
+
+We have received your message and forwarded it to the team.
+
+This email only confirms that we received what you sent. It does not decide an outcome, accept or reject a request, or change the terms of any order.
+
+SolWhale Watch
+{contact_email}

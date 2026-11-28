@@ -1,0 +1,22 @@
+From: {contact_email}
+Subject: SolWhale Watch order {order_id} — credit notice
+
+Hello,
+
+A credit has been added to your SolWhale Watch order {order_id}.
+
+Reason: {reason}
+Credit: {credit_description}
+{credit_details}
+
+This notice only records the credit above. It does not change anything else about the order unless the credit description says so.
+
+No cash refunds. Overpayments are credited as extra reports or alert time. A verified order not delivered within 24h is delivered or credited. Late payments are reviewed by hand. Refund requests are reviewed, with no promise of a refund.
+A missed digest day is credited as an extra day.
+
+If you have a question about this credit, reply to this email. We aim to reply within 24 hours.
+
+This message is not financial advice.
+
+SolWhale Watch
+{contact_email}

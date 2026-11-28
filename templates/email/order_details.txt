@@ -1,0 +1,41 @@
+From: {contact_email}
+Subject: SolWhale Watch order {order_id} — payment details
+
+Hello,
+
+Here are the payment details for your SolWhale Watch order.
+
+Order ID: {order_id}
+Product: {product_title}
+Amount due: {amount}
+List price: {amount_usdc} USDC
+
+Pay in USDC or SOL on Solana only. USDC is the list price above. SOL is accepted at the on-chain SOL/USD rate (Raydium SOL/USDC pool reserves) at order time. A SOL quote is valid for {quote_valid_minutes} minutes. {sol_quote_note}
+
+If the SOL quote has expired, do not send an old SOL amount. Reply to this email for a new quote, or pay the USDC list price instead.
+
+Solana Pay link (open this in a wallet that supports Solana Pay):
+{solana_pay_url}
+
+
+Payment address: {pay_to}
+Memo (include this so the payment can be matched): {memo}
+Reference: {reference}
+
+The first USDC payment to this account may also require a small amount of SOL (about 0.002 SOL) to create the USDC token account. Your wallet usually includes this.
+
+What happens next:
+- After the payment is verified on-chain, we prepare your order.
+- For a wallet or token report, we email the HTML and Markdown files, or a link to them, to the address on the order.
+- For report credits or 30-day alerts, access is activated with your order ID and this email address. We will send a separate message with the access details.
+- 30-day alerts are one email digest per day, sent by the team. There is no set time of day.
+- We aim to reply to messages about this order within 24 hours.
+
+No cash refunds. Overpayments are credited as extra reports or alert time. A verified order not delivered within 24h is delivered or credited. Late payments are reviewed by hand. Refund requests are reviewed, with no promise of a refund.
+
+This message is an order and payment note only. It is not financial, investment, legal or tax advice, and it is not a recommendation to buy, sell or hold any asset.
+
+If you have a question, reply to this email.
+
+SolWhale Watch
+{contact_email}

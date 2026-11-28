@@ -1,0 +1,24 @@
+From: {contact_email}
+Subject: SolWhale Watch order {order_id} — alerts activated
+
+Hello,
+
+Your 30-day SolWhale Watch whale-alert access is now active for order {order_id}.
+
+Access ends: {alerts_until}
+There is no auto-renewal. Access stops on that date unless you place a new order.
+
+Delivery is one email digest per day, sent by the team to {email}, with no set time of day.
+
+These alerts are sampled, not complete. They use on-chain data only. The default poll checks the latest 8 finalized blocks each minute (about 5% of blocks). Detection is heuristic: swap legs and internal moves can look like transfers. Only priced assets (SOL, USDC, USDT and PYUSD) trigger alerts.
+
+A missed digest day is credited as an extra day.
+
+No cash refunds. Overpayments are credited as extra reports or alert time. A verified order not delivered within 24h is delivered or credited. Late payments are reviewed by hand. Refund requests are reviewed, with no promise of a refund.
+
+This access is informational only. It is not financial advice, and it is not a recommendation to buy, sell or hold any asset. Data may be incomplete or wrong. Verify independently before acting.
+
+If you have a question about this order or your access, reply to this email. We aim to reply within 24 hours.
+
+SolWhale Watch
+{contact_email}

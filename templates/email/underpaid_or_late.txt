@@ -1,0 +1,33 @@
+From: {contact_email}
+Subject: SolWhale Watch order {order_id} — payment needs attention
+
+Hello,
+
+This is about the payment for SolWhale Watch order {order_id}.
+
+{situation}
+
+Amount due: {expected_amount}
+Amount received: {received_amount}
+Remaining: {shortfall}
+
+To complete the order, send the remaining amount using the Solana Pay link below, with the same memo and reference, or reply to this email and we will send a fresh payment link.
+
+If you paid in SOL and more than {quote_valid_minutes} minutes have passed since the quote, do not send an old SOL amount. Reply to this email for a new SOL quote, or pay the remaining amount in USDC.
+
+Solana Pay link:
+{solana_pay_url}
+
+
+Payment address: {pay_to}
+Memo: {memo}
+Reference: {reference}
+
+No cash refunds. Overpayments are credited as extra reports or alert time. A verified order not delivered within 24h is delivered or credited. Late payments are reviewed by hand. Refund requests are reviewed, with no promise of a refund.
+
+We aim to reply to messages about this order within 24 hours.
+
+This message is an order and payment note only. It is not financial, investment, legal or tax advice.
+
+SolWhale Watch
+{contact_email}
