@@ -1,7 +1,7 @@
 {
   "name": "SolWhale Pro",
   "version": "0.1.0",
-  "pay_to": "AqonEmRNsrRY3tSimigHpj2zYRgAZEJy9H6HtvQxNEg6",
+  "pay_to": "EswD7FenHrwKLHpfNkEXZctd1Luz5yLKEsUjFv1TCA4H",
   "pay_to_note": "SINGLE editable source for the receiving address. Currently the Sales account. config.py allowlists this value at load time and refuses to start if pay_to differs. The live sales page must render pay_to from this file.",
   "assets": {
     "USDC": {
