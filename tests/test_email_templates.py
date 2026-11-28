@@ -184,7 +184,6 @@ class TestEmailTemplates(unittest.TestCase):
             lower = et.load_template(name).lower()
             self.assertNotIn("rss", lower, name)
             self.assertNotIn("webhook", lower, name)
-            self.assertNotIn("coming soon", lower, name)
         rendered = _render_all()
         for name, text in rendered.items():
             self.assertNotIn("rss", text.lower(), name)

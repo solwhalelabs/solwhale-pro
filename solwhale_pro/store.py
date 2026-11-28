@@ -1,8 +1,8 @@
 """JSON-file store for subscriptions, report credits and redeemed orders (atomic writes).
 
-Activation is by order ID and email. At launch, activate does not
+Activation is by order ID and email. Activate does not
 accept a webhook URL and does not issue feed tokens or webhook secrets (private RSS
-and signed webhooks are coming soon). Those fields may exist on older records and
+and signed webhooks are not offered). Those fields may exist on older records and
 must never be logged or committed.
 """
 import json, os, re, secrets, tempfile, time
@@ -37,7 +37,7 @@ def _blank():
 
 class Store:
     """state_dir/subs.json : subscriber_id -> record
-       state_dir/paid_orders.json : written by the payment verifier (Dev Builder); read here:
+       state_dir/paid_orders.json : written by the payment verifier; read here:
             {order_id: {"product", "status": "paid", "tx", "amount", "asset"}}"""
 
     def __init__(self, state_dir="state"):
@@ -89,8 +89,8 @@ class Store:
         email = (email or "").strip().lower()
         rss_on = rss_and_webhooks_enabled()
         if webhook_url and not rss_on:
-            return False, {"error": "private RSS and signed webhook are coming soon; "
-                           "webhook_url is not accepted at launch"}
+            return False, {"error": "private RSS and signed webhooks are not offered; "
+                           "webhook_url is not accepted"}
         if not ORDER_RE.match(order_id or ""):
             return False, {"error": "invalid order_id (format SWP-XXXXXXXX)"}
         if not EMAIL_RE.match(email):

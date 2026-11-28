@@ -80,7 +80,8 @@ class TestConfig(unittest.TestCase):
         self.assertNotIn("webhook", p["title"].lower())
         desc = (p.get("description") or "").lower()
         self.assertIn("daily", desc)
-        self.assertIn("coming soon", desc)
+        self.assertIn("email only", desc)
+        self.assertIn("not offered", desc)
         self.assertIn("rss", desc)
         self.assertIn("webhook", desc)
 

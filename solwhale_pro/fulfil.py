@@ -1,4 +1,4 @@
-"""Order fulfilment for the payment verifier (Dev Builder).
+"""Order fulfilment for the payment verifier.
 
 fulfil_order and activate require a paid record that the verifier confirmed:
 reference or memo match, plus the on-chain transaction signature paying the
@@ -61,8 +61,8 @@ def _fulfil_access(order, state_dir, confirm=None, rpc=None):
     rss_on = rss_and_webhooks_enabled()
     if order.get("webhook_url") and not rss_on:
         return {"status": "error", "order_id": order["order_id"], "files": {},
-                "error": "private RSS and signed webhook are coming soon; "
-                         "webhook_url is not accepted at launch"}
+                "error": "private RSS and signed webhooks are not offered; "
+                         "webhook_url is not accepted"}
     store = Store(state_dir)
     ok, res = store.activate(order["order_id"], order.get("email"),
                              webhook_url=order.get("webhook_url") if rss_on else None,

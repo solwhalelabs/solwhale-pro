@@ -187,14 +187,14 @@ class TestActivate(unittest.TestCase):
         ok, r = self.st.activate("SWP-ALERT001", "a@b.com",
                                  webhook_url="https://hooks.example.com/h", confirm=OK_CONFIRM)
         self.assertFalse(ok)
-        self.assertIn("coming soon", r["error"])
+        self.assertIn("not offered", r["error"])
         recs = store._load(self.st.subs_path)
         self.assertEqual(recs, {})
         r = fulfil.fulfil_order({"order_id": "SWP-ALERT001", "product": "alerts_30d",
                                  "email": "a@b.com", "webhook_url": "https://hooks.example.com/h"},
                                 state_dir=self.d, confirm=OK_CONFIRM)
         self.assertEqual(r["status"], "error")
-        self.assertIn("coming soon", r["error"])
+        self.assertIn("not offered", r["error"])
         self.assertNotIn("feed_token", r)
         self.assertNotIn("webhook_secret", r)
 
@@ -234,7 +234,7 @@ class TestLaunchCli(unittest.TestCase):
                     rc = main(argv)
             self.assertEqual(rc, 2, argv)
             text = out.getvalue() + err.getvalue()
-            self.assertIn("coming soon", text.lower() + " " + text)
+            self.assertIn("not offered", text.lower() + " " + text)
             self.assertTrue("webhook" in text.lower() or "send-webhooks" in text.lower(), text)
 
     def test_env_cannot_enable_cli_webhooks(self):

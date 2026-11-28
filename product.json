@@ -2,7 +2,7 @@
   "name": "SolWhale Pro",
   "version": "0.1.0",
   "pay_to": "AqonEmRNsrRY3tSimigHpj2zYRgAZEJy9H6HtvQxNEg6",
-  "pay_to_note": "SINGLE editable source for the receiving address. Currently the Sales account (Treasury-confirmed 28 Nov 2026). config.py allowlists this value at load time and refuses to start if pay_to differs. The live sales page must render pay_to from this file.",
+  "pay_to_note": "SINGLE editable source for the receiving address. Currently the Sales account. config.py allowlists this value at load time and refuses to start if pay_to differs. The live sales page must render pay_to from this file.",
   "assets": {
     "USDC": {
       "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -16,7 +16,7 @@
   "quote_in": "USDC",
   "sol_quote_valid_minutes": 15,
   "order_id_format": "SWP-[A-Z0-9]{8}",
-  "status": "prices approved 28 Nov 2026; checkout not open until QA passes",
+  "status": "checkout not open",
   "products": {
     "wallet_report": {
       "title": "Wallet intelligence report (1 wallet), emailed by the team",
@@ -31,7 +31,7 @@
       "credits": 1
     },
     "bundle_5": {
-      "title": "5 report credits (emailed by the team from QA-passed templates)",
+      "title": "5 report credits (emailed by the team)",
       "price_usdc": "12",
       "delivery": "credits",
       "credits": 5
@@ -41,14 +41,10 @@
       "price_usdc": "9",
       "delivery": "daily_email_digest",
       "days": 30,
-      "coming_soon": [
-        "private_rss",
-        "signed_webhook"
-      ],
-      "description": "One daily email digest, sent by the team. Private RSS and signed webhook: coming soon."
+      "description": "One daily email digest, sent by the team. Alerts are email only. Private RSS and signed webhooks are not offered."
     }
   },
   "contact_email": "58av4qa1@mail.grokbot.com",
   "refund": "No cash refunds. Overpayments are credited as extra reports or alert time. A verified order not delivered within 24h is delivered or credited. Late payments are reviewed by hand. Refund requests are reviewed, with no promise of a refund.",
-  "refund_owners": "Analytics Builder runs order ops and issues credits. Refund requests and disputes go to Team Manager, then CEO."
+  "refund_owners": "support"
 }

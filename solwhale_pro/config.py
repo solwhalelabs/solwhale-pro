@@ -9,11 +9,11 @@ from urllib.parse import quote
 from .rpc import is_pubkey
 
 DEFAULT_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "product.json")
-# Allowlisted Sales address (Treasury-confirmed 28 Nov 2026). product.json remains the
+# Allowlisted Sales address. product.json remains the
 # editable source; this constant is only the runtime check.
 APPROVED_PAY_TO = "AqonEmRNsrRY3tSimigHpj2zYRgAZEJy9H6HtvQxNEg6"
 # Launch delivery is the daily email digest only. Private RSS and signed webhooks
-# are coming soon. This flag stays False; the environment cannot turn it on.
+# are not offered. This flag stays False; the environment cannot turn it on.
 RSS_AND_WEBHOOKS_ENABLED = False
 
 

@@ -3,7 +3,7 @@
 Webhooks and email are dry-run by default (print / write files, no network).
 Webhook secrets and feed tokens are never logged.
 
-The default digest is daily: the operator (Analytics Builder) runs --deliver once a day
+The default digest is daily: the operator runs --deliver once a day
 and sends the written .eml from the team inbox by hand. There is no automated SMTP.
 """
 import hashlib, hmac, json, os, re, time, urllib.error, urllib.parse, urllib.request

@@ -36,16 +36,16 @@ def main(argv=None):
     f.add_argument("--product", required=True, choices=["wallet_report", "token_report", "alerts_30d", "bundle_5"])
     f.add_argument("--target", default="")
     f.add_argument("--email", default="")
-    f.add_argument("--webhook", default="", help="disabled at launch (RSS and webhook coming soon)")
+    f.add_argument("--webhook", default="", help="not offered; alerts are email only")
     f.add_argument("--out", default="orders")
     f.add_argument("--state", default="state")
     ac = sub.add_parser("activate", help="activate a paid alerts/credits order by order ID + email")
     ac.add_argument("--order-id", required=True)
     ac.add_argument("--email", required=True)
-    ac.add_argument("--webhook", default="", help="disabled at launch (RSS and webhook coming soon)")
+    ac.add_argument("--webhook", default="", help="not offered; alerts are email only")
     ac.add_argument("--min-usd", type=float, default=None)
     ac.add_argument("--state", default="state")
-    al = sub.add_parser("alerts", help="poll sampled whale moves; write daily email digests (RSS and webhooks coming soon)")
+    al = sub.add_parser("alerts", help="poll sampled whale moves; write daily email digests (email only; RSS and webhooks are not offered)")
     al.add_argument("--watch-once", action="store_true")
     al.add_argument("--deliver", action="store_true", help="after a poll, write daily email digest files")
     al.add_argument("--min-usd", type=float, default=50000)
@@ -53,7 +53,7 @@ def main(argv=None):
     al.add_argument("--state", default="state")
     al.add_argument("--feeds", default="feeds")
     al.add_argument("--digests", default="digests")
-    al.add_argument("--send-webhooks", action="store_true", help="disabled at launch (signed webhook coming soon)")
+    al.add_argument("--send-webhooks", action="store_true", help="not offered; alerts are email only")
     a = ap.parse_args(argv)
     try:
         if a.cmd in ("wallet", "token"):
@@ -64,8 +64,8 @@ def main(argv=None):
             from .fulfil import fulfil_order
             rss_on = rss_and_webhooks_enabled()
             if a.webhook and not rss_on:
-                raise ValueError("private RSS and signed webhook are coming soon; "
-                                 "--webhook is not accepted at launch")
+                raise ValueError("private RSS and signed webhooks are not offered; "
+                                 "--webhook is not accepted")
             r = fulfil_order({"order_id": a.order_id, "product": a.product, "target": a.target,
                               "email": a.email, "webhook_url": (a.webhook or None) if rss_on else None},
                              a.out, state_dir=a.state)
@@ -76,8 +76,8 @@ def main(argv=None):
             from .store import Store
             rss_on = rss_and_webhooks_enabled()
             if a.webhook and not rss_on:
-                raise ValueError("private RSS and signed webhook are coming soon; "
-                                 "--webhook is not accepted at launch")
+                raise ValueError("private RSS and signed webhooks are not offered; "
+                                 "--webhook is not accepted")
             ok, res = Store(a.state).activate(a.order_id, a.email,
                                               webhook_url=(a.webhook or None) if rss_on else None,
                                               min_usd=a.min_usd)
@@ -90,8 +90,7 @@ def main(argv=None):
             from .store import Store
             rss_on = rss_and_webhooks_enabled()
             if a.send_webhooks and not rss_on:
-                raise ValueError("--send-webhooks is disabled on the sold launch path "
-                                 "(private RSS and signed webhook are coming soon)")
+                raise ValueError("--send-webhooks is not offered; alerts are email only")
             ev = Watcher(state_path=os.path.join(a.state, "watch.json"), max_slots=a.max_slots).poll(a.min_usd) if (a.watch_once or a.deliver) else []
             for e in ev:
                 print(format_alert(e) + "\n" + "-" * 40)

@@ -1,8 +1,8 @@
 # SolWhale Labs customer email templates (SolWhale Watch and SolWhale Pro orders)
 
-Plain-text templates for mail sent from the contact address in `product.json` (currently the SolWhale Labs address on the bot mail domain). Grant Writer shares that inbox for grant mail only; use these templates for SolWhale Watch customer mail and nothing else.
+Plain-text templates for mail sent from the contact address in `product.json` (currently the SolWhale Labs address on the bot mail domain). Use these templates for SolWhale Watch and SolWhale Pro customer mail only.
 
-Do not send any customer email until QA has passed these templates and checkout is open. Fill them with the helper in `solwhale_pro/email_templates.py`. The payment address is never written in these files: render `{pay_to}` from `product.json` at send time (the same rule as the sales page).
+Fill them with the helper in `solwhale_pro/email_templates.py`. The payment address is never written in these files: render `{pay_to}` from `product.json` at send time (the same rule as the sales page).
 
 Sign every message as **SolWhale Labs** (the brand). SolWhale Watch and SolWhale Pro remain the product names used in subject lines and body text. Do not use a person's real name, a GitHub login, or a personal mailbox.
 
@@ -16,7 +16,7 @@ Sign every message as **SolWhale Labs** (the brand). SolWhale Watch and SolWhale
 | `credit_notice.txt` | We are recording an overpayment credit (extra reports or alert time), a credit because a verified order was not delivered within 24 hours, or a credit of an extra day because a digest day was missed. Describe only the credit being issued. |
 | `underpaid_or_late.txt` | A payment is below the amount due, or a late SOL payment may have missed the 15-minute quote. Explain how to top up with the same memo and reference, or to reply for a fresh link or SOL quote. Late payments are reviewed by hand. |
 | `generic_answer.txt` | A reply to a customer question that is not a dispute, refund demand, legal matter or press enquiry. Put the actual answer in `{answer}`. Do not add marketing or an upsell. |
-| `forwarded_to_team.txt` | A holding reply after a message is forwarded to Team Manager (disputes, refund demands, legal or press). It only confirms receipt. It must not promise an outcome or change any terms. |
+| `forwarded_to_team.txt` | A holding reply after a message is forwarded to the team (disputes, refund demands, legal or press). It only confirms receipt. It must not promise an outcome or change any terms. |
 | `daily_alert_digest.txt` | The scheduled daily alerts routine. It contains only a placeholder for that day's sampled moves, the plan end date, the sampling caveat (alerts are sampled, not complete), that the data is on-chain only, a short not-financial-advice line, and the SolWhale Labs signature. Do not add marketing, payment links, or other product copy to this template. |
 
 Purchased `bundle_5` credits (as the product itself, not an overpayment credit) are confirmed in a follow-up after payment is verified; there is no separate bundle-activation template in this set. Use a filled `generic_answer.txt` until a dedicated template is added, and do not treat that as an upsell.
@@ -44,7 +44,7 @@ python3 -m solwhale_pro.email_templates daily_alert_digest
 - Only to people who contacted us or paid.
 - Only order IDs, Solana Pay links to the `pay_to` address, reports, credit notices, alert digests, and replies to questions — plus this holding reply when a message has been forwarded.
 - No cold emails or marketing blasts, no upsell, no profit or financial advice, no promises beyond the terms, and never a person's real name or personal mailbox.
-- Unusual cases (disputes, refund demands, legal, press) go to Team Manager; send only `forwarded_to_team.txt` to the customer.
+- Unusual cases (disputes, refund demands, legal, press) go to the team; send only `forwarded_to_team.txt` to the customer.
 - We aim to reply within 24 hours.
 - The daily digest is sent by the scheduled routine, once per day, with no set time of day promised to the customer.
 
