@@ -16,7 +16,7 @@
   "quote_in": "USDC",
   "sol_quote_valid_minutes": 15,
   "order_id_format": "SWP-[A-Z0-9]{8}",
-  "status": "checkout not open",
+  "status": "orders by email via https://solwhalelabs.github.io/solwhale-watch-pay/",
   "products": {
     "wallet_report": {
       "title": "Wallet intelligence report (1 wallet), emailed by the team",
