@@ -2,7 +2,7 @@
 
 A SolWhale Labs product. On-chain data. Delivered by email.
 
-Paid reports and sampled alerts built on the SolWhale Watch scanner. Orders by email; see https://solwhalelabs.github.io/solwhale-watch-pay/
+Paid reports and sampled alerts built on the SolWhale Watch scanner. Order a SolWhale Watch report at https://solwhalelabs.com/solwhale-watch-pay/
 
 1. **Wallet intelligence report** (HTML + Markdown) for one Solana address.
 2. **Token due-diligence report** (risk flags, not a verdict) for one mint. Price and liquidity come from on-chain pool reserves.
