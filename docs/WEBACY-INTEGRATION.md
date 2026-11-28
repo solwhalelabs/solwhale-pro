@@ -4,13 +4,13 @@ This document is a plan for adding Webacy Risk Score data to SolWhale Pro as a c
 
 **SolWhale Labs** — https://github.com/solwhalelabs/solwhale-pro
 
-The work described here is the Solana-only integration promised for the Webacy / DD.xyz Startup Accelerator programme: tests and documentation within three weeks of API access, with a stated completion date of **27 December 2026**. The clock starts when API access is provided. If access arrives later, that date moves with it. The programme allows up to three months.
+This is the Solana integration described in SolWhale Labs' application to the Webacy / DD.xyz Startup Accelerator programme (not yet decided): tests and documentation within three weeks of award, once API access is provided, with a stated completion date of 27 December 2026. That date assumes an award on 6 December 2026; if access comes later, it moves with it. The programme allows up to three months.
 
 ## Goal
 
 Paid wallet-intelligence and token due-diligence reports already list on-chain risk flags (mint and freeze authority, holder concentration, token age, Raydium AMM v4 pool liquidity). They are a list of flags, not a safety verdict. Section 7 of the token report states what was not checked, including honeypot / sell simulation and insider / bundled / sniper clustering.
 
-If API access is granted, SolWhale Pro will call Webacy's Solana-capable endpoints with `chain=sol` and attach a clearly labelled Webacy block to those reports, filling some of those documented gaps. On-chain facts stay authoritative for mint and freeze state. Webacy data does not replace them and does not turn the report into a pass/fail rating.
+If the application is awarded and API access is provided, SolWhale Pro will call Webacy's Solana-capable endpoints with `chain=sol` and attach a clearly labelled Webacy block to those reports, filling some of those documented gaps. On-chain facts stay authoritative for mint and freeze state. Webacy data does not replace them and does not turn the report into a pass/fail rating.
 
 This plan does not cover whale-alert digests, the checkout page, or any client-side code.
 
@@ -106,7 +106,7 @@ All four calls are GET, HTTPS only, with the `x-api-key` header and a timeout. T
 
 ### `/contracts/...` are not used
 
-`GET /contracts/{contractAddress}` (and the related code-analysis / source-code routes) list EVM chains, plus `hedera` and `robinhood` on the contract-risk page. `sol` is not in that enum. The official page notes that chains the endpoint does not score, including `sol`, are not a valid risk assessment on that route. This integration will not call `/contracts`.
+`GET /contracts/{contractAddress}` (and the related code-analysis / source-code routes) list EVM chains, plus `hedera` and `robinhood` on the contract-risk page. `sol` is not in that enum. The official page notes that chains the endpoint does not score, including `sol`, are not a valid risk assessment on that route. This integration will not call `/contracts`. The application named Webacy's Contract Risk API; that does not cover Solana, so this plan uses the four endpoints above instead.
 
 ### Auth, base URL, and rate limits
 
@@ -131,17 +131,17 @@ Until the flag is on and QA has passed a generated sample, public copy must not 
 
 ## Milestones
 
-Dates are in Asia/Nicosia. They match the grant application's "within three weeks of API access" window and the stated completion date of 27 December 2026 (written as 12/27/2026 on the form, assuming access in early December). Nothing here is committed to buyers until QA passes the relevant step.
+Dates are in Asia/Nicosia. They match the grant application's "within three weeks of award, once API access is provided" window and the stated completion date of 27 December 2026 (written as 12/27/2026 on the form, assuming an award on 6 December 2026). Nothing here is committed to buyers until QA passes the relevant step.
 
 | Phase | When | What "done" means |
 |---|---|---|
 | 0. This plan | 28–29 November 2026 | This document is in the public repo and linked from the README. No client, no key, no live calls. |
-| 1. Stub client and fixture tests | Week 1 after API access is provided | A client covers the four Solana endpoints, refuses a missing key without a network call, refuses a non-HTTPS base URL, maps 401/403 to auth and 429 to rate-limit, and never puts the key or request URL in exceptions or logs. Tests use recorded fixtures with HTTP mocked. The client is not imported by fulfilment or render. The existing unit suite still passes. |
+| 1. Stub client and fixture tests | Week 1 after award, once API access is provided | A client covers the four Solana endpoints, refuses a missing key without a network call, refuses a non-HTTPS base URL, maps 401/403 to auth and 429 to rate-limit, and never puts the key or request URL in exceptions or logs. Tests use recorded fixtures with HTTP mocked. The client is not imported by fulfilment or render. The existing unit suite still passes. |
 | 2. Shape check (not live fulfilment) | Still in week 1, only after a key is approved and stored locally (see below) | One successful call (or a documented `data_availability`) per endpoint against a known public mint and a known public wallet. Compare live shapes to fixtures; record differences in this file. Still not wired into fulfilment. |
-| 3. Optional report fields behind a flag | Week 2 after access | An explicit opt-in (config or env, default off) can attach the labelled Webacy section. Fulfilment succeeds if Webacy errors, times out, or is disabled. QA reviews a generated sample with the flag on and off. Rollback is "flag off" plus the previous release commit. |
-| 4. Public wording and limited use | Week 3 after access, target **27 December 2026** | If week 2 passed QA: update the README and `docs/DATA_LICENCES.md` so they no longer say "on-chain data only" without qualification, and list Webacy as an optional third-party source. Consider enabling the flag for paid reports only if a key, a credit budget, and QA are in place. Webacy stays off the critical path. A paid token report and a paid wallet report can be produced with the block present or honestly omitted. |
+| 3. Optional report fields behind a flag | Week 2 after award, once API access is provided | An explicit opt-in (config or env, default off) can attach the labelled Webacy section. Fulfilment succeeds if Webacy errors, times out, or is disabled. QA reviews a generated sample with the flag on and off. Rollback is "flag off" plus the previous release commit. |
+| 4. Public wording and limited use | Week 3 after award, once API access is provided, target **27 December 2026** | If week 2 passed QA: update the README and `docs/DATA_LICENCES.md` so they no longer say "on-chain data only" without qualification, and list Webacy as an optional third-party source. Consider enabling the flag for paid reports only if a key, a credit budget, and QA are in place. Webacy stays off the critical path. A paid token report and a paid wallet report can be produced with the block present or honestly omitted. |
 
-If API access is not provided in early December, slide every "week N after access" date, including 27 December, by the same amount. Do not claim live usage or sales figures that have not happened.
+If the award is later than 6 December 2026, or API access is not provided then, slide every "week N after award" date, including 27 December, by the same amount. Do not claim live usage or sales figures that have not happened.
 
 ## API-key handling
 
@@ -160,7 +160,7 @@ If API access is not provided in early December, slide every "week N after acces
 
 ## Open questions
 
-- Credit cost and whether the awarded plan (credits or otherwise) actually includes these four Solana endpoints. A 403 would mean the endpoint is out of plan; that has to be confirmed at onboarding, before any sold report depends on it.
+- Credit cost and, if the application is awarded, whether the plan (credits or otherwise) includes these four Solana endpoints. A 403 would mean the endpoint is out of plan; that has to be confirmed at onboarding, before any sold report depends on it.
 - Whether every `addresses` / `quick-profile` field (`isContract`, `addressType`, issue `transaction` objects) is populated the same way on `chain=sol`. Unconfirmed until a real Solana response is recorded.
 - The published `/quick-profile/{walletAddress}` page has no full 200 example value in the docs retrieved on 28 November 2026; fixture shapes will need a live or schema-assembled example.
 - How to present HTTP 202 (`AnalysisPending`) on `/addresses` in a paid report that is generated once and emailed.
