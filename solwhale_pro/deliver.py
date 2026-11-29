@@ -174,7 +174,7 @@ def compose_digest(email, events, min_usd=50000, now=None):
         lines.append("No events above your threshold in this window.")
     for e in ev:
         lines += [format_alert(e), "-" * 40, ""]
-    contact = "58av4qa1@mail.grokbot.com"
+    contact = "support@solwhalelabs.com"
     try:
         from .config import load as _load_cfg
         contact = _load_cfg().get("contact_email") or contact
